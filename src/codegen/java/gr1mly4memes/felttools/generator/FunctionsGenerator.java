@@ -1,21 +1,19 @@
 package gr1mly4memes.felttools.generator;
 
-import com.squareup.javapoet.AnnotationSpec;
-import com.squareup.javapoet.ArrayTypeName;
-import com.squareup.javapoet.ClassName;
-import com.squareup.javapoet.CodeBlock;
-import com.squareup.javapoet.JavaFile;
-import com.squareup.javapoet.MethodSpec;
-import com.squareup.javapoet.ParameterSpec;
-import com.squareup.javapoet.ParameterizedTypeName;
-import com.squareup.javapoet.TypeName;
-import com.squareup.javapoet.TypeSpec;
-import com.squareup.javapoet.TypeVariableName;
+import com.palantir.javapoet.AnnotationSpec;
+import com.palantir.javapoet.ArrayTypeName;
+import com.palantir.javapoet.ClassName;
+import com.palantir.javapoet.JavaFile;
+import com.palantir.javapoet.MethodSpec;
+import com.palantir.javapoet.ParameterSpec;
+import com.palantir.javapoet.ParameterizedTypeName;
+import com.palantir.javapoet.TypeName;
+import com.palantir.javapoet.TypeSpec;
+import com.palantir.javapoet.TypeVariableName;
 
 import javax.lang.model.element.Modifier;
 import java.io.IOException;
 import java.nio.file.Paths;
-import java.util.Objects;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -24,7 +22,7 @@ import java.util.stream.Stream;
 
 public class FunctionsGenerator {
 
-    private static final String PACKAGE = "io.izzel.tools.func";
+    private static final String PACKAGE = "gr1mly4memes.felttools.func";
     static final ClassName FUNC_TYPE = ClassName.get(PACKAGE, "Func");
     static final TypeVariableName R_TYPE = TypeVariableName.get("R");
 
@@ -37,7 +35,7 @@ public class FunctionsGenerator {
     private static void write(int i) throws IOException {
         MethodSpec.Builder applyArrayBuilder = MethodSpec.methodBuilder("applyArray")
             .addAnnotation(Override.class)
-            .addParameter(ArrayTypeName.of(TypeName.OBJECT), "args").varargs()
+            .addParameter(ArrayTypeName.of(ClassName.OBJECT), "args").varargs()
             .addModifiers(Modifier.PUBLIC, Modifier.DEFAULT);
         if (i != 0) {
             applyArrayBuilder.addAnnotation(AnnotationSpec.builder(SuppressWarnings.class).addMember("value", "$S", "unchecked").build())

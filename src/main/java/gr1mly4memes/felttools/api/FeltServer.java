@@ -13,7 +13,7 @@ public interface FeltServer {
 
     /**
      * @see Felt#registerModEvent(Plugin, Object, Object)
-     * @since 1.6.2
+     * @since 1.0.2
      */
     void registerModEvent(Plugin plugin, Object eventBus, Object target);
 

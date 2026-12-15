@@ -31,9 +31,9 @@ dependencies {
     compileOnly "org.spigotmc:spigot-api:${spigotApiVersion}"
     implementation "com.google.code.gson:gson:${gsonVersion}"
     compileOnly "org.jspecify:jspecify:${jspecifyVersion}"
-    codegenImplementation "com.squareup:javapoet:${javapoetVersion}"
+    codegenImplementation "com.palantir.javapoet:javapoet:${javapoetVersion}"
     testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
 }
 
 java {

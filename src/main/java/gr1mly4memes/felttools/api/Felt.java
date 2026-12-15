@@ -18,7 +18,7 @@ public class Felt {
      * Register a mod event handler.
      *
      * @param target Either a {@link Class} instance or an arbitrary object.
-     * @since 1.6.2
+     * @since 1.0.2
      */
     public static void registerModEvent(Plugin plugin, Object eventBus, Object target) {
         getServer().registerModEvent(plugin, eventBus, target);
@@ -38,7 +38,7 @@ public class Felt {
      * Get current platform Felt is running
      *
      * @return current platform
-     * @since 1.6.0
+     * @since 1.0.2
      */
     public static FeltPlatform getPlatform() {
         return FeltPlatform.current();

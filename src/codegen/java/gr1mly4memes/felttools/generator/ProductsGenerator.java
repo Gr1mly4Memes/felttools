@@ -1,16 +1,16 @@
 package gr1mly4memes.felttools.generator;
 
-import com.squareup.javapoet.ArrayTypeName;
-import com.squareup.javapoet.ClassName;
-import com.squareup.javapoet.FieldSpec;
-import com.squareup.javapoet.JavaFile;
-import com.squareup.javapoet.MethodSpec;
-import com.squareup.javapoet.ParameterSpec;
-import com.squareup.javapoet.ParameterizedTypeName;
-import com.squareup.javapoet.TypeName;
-import com.squareup.javapoet.TypeSpec;
-import com.squareup.javapoet.TypeVariableName;
-import com.squareup.javapoet.WildcardTypeName;
+import com.palantir.javapoet.ArrayTypeName;
+import com.palantir.javapoet.ClassName;
+import com.palantir.javapoet.FieldSpec;
+import com.palantir.javapoet.JavaFile;
+import com.palantir.javapoet.MethodSpec;
+import com.palantir.javapoet.ParameterSpec;
+import com.palantir.javapoet.ParameterizedTypeName;
+import com.palantir.javapoet.TypeName;
+import com.palantir.javapoet.TypeSpec;
+import com.palantir.javapoet.TypeVariableName;
+import com.palantir.javapoet.WildcardTypeName;
 
 import javax.lang.model.element.Modifier;
 import java.io.IOException;
@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 
 public class ProductsGenerator {
 
-    private static final String PACKAGE = "io.izzel.tools.product";
+    private static final String PACKAGE = "gr1mly4memes.felttools.product";
     private static final ClassName PRODUCT_TYPE = ClassName.get(PACKAGE, "Product");
 
     public static void run() throws IOException {
@@ -46,7 +46,7 @@ public class ProductsGenerator {
             .addMethod(MethodSpec.methodBuilder("productElement")
                 .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
                 .addParameter(TypeName.INT, "i")
-                .returns(TypeName.OBJECT)
+                .returns(ClassName.OBJECT)
                 .addException(ClassName.get(IndexOutOfBoundsException.class))
                 .build())
             .addMethod(MethodSpec.methodBuilder("productArity")
@@ -55,7 +55,7 @@ public class ProductsGenerator {
                 .build())
             .addMethod(MethodSpec.methodBuilder("toList")
                 .addModifiers(Modifier.PUBLIC, Modifier.DEFAULT)
-                .returns(ParameterizedTypeName.get(ClassName.get(List.class), WildcardTypeName.subtypeOf(TypeName.OBJECT)))
+                .returns(ParameterizedTypeName.get(ClassName.get(List.class), WildcardTypeName.subtypeOf(ClassName.OBJECT)))
                 .addStatement("return map($T::$N)", Arrays.class, "asList")
                 .build())
             .addMethods(IntStream.rangeClosed(1, 22).mapToObj(n ->
@@ -74,7 +74,7 @@ public class ProductsGenerator {
                 .addModifiers(Modifier.PUBLIC, Modifier.STATIC)
                 .varargs()
                 .returns(PRODUCT_TYPE)
-                .addParameter(ArrayTypeName.of(TypeName.OBJECT), "array")
+                .addParameter(ArrayTypeName.of(ClassName.OBJECT), "array")
                 .beginControlFlow("switch (array.length)"))
                 .endControlFlow()
                 .addStatement("throw new $T()", IndexOutOfBoundsException.class)
@@ -119,7 +119,7 @@ public class ProductsGenerator {
                 .addAnnotation(Override.class)
                 .addModifiers(Modifier.PUBLIC)
                 .addParameter(TypeName.INT, "i")
-                .returns(TypeName.OBJECT)
+                .returns(ClassName.OBJECT)
                 .beginControlFlow("switch ($N)", "i"), i)
                 .endControlFlow()
                 .addStatement("throw new $T($S + i + $S)", IndexOutOfBoundsException.class, "Index: ", ", Max: " + i)
@@ -142,7 +142,7 @@ public class ProductsGenerator {
                 .addAnnotation(Override.class)
                 .addModifiers(Modifier.PUBLIC)
                 .returns(TypeName.BOOLEAN)
-                .addParameter(TypeName.OBJECT, "that")
+                .addParameter(ClassName.OBJECT, "that")
                 .addStatement("if (this == that) return true")
                 .addStatement("if (that == null || this.getClass() != that.getClass()) return false")
                 .addStatement("$T p = ($T) that", wildcardTypeOf(i), wildcardTypeOf(i))
@@ -191,6 +191,6 @@ public class ProductsGenerator {
 
     private static ParameterizedTypeName wildcardTypeOf(int i) {
         return ParameterizedTypeName.get(productTypeOf(i), IntStream.rangeClosed(1, i).mapToObj(n ->
-            WildcardTypeName.subtypeOf(TypeName.OBJECT)).toArray(TypeName[]::new));
+            WildcardTypeName.subtypeOf(ClassName.OBJECT)).toArray(TypeName[]::new));
     }
 }
