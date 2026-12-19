@@ -616,7 +616,7 @@ public class Decorator extends Injector {
             if (!this.methodArgs[i].equals(target.arguments[i - targetArgsStart])) {
                 throw new InvalidInjectionException(this.info, "Method argument not match target arguments. " +
                     "Expect " + target.arguments[i - targetArgsStart].getClassName() + ", " +
-                    "found" + this.methodArgs[i].getClassName() + " " + this.methodNode.parameters.get(i).name);
+                    "found " + this.methodArgs[i].getClassName() + " at handler parameter " + i + " in " + target);
             }
             lvtMap[lvIndex] = offset;
             lvIndex += this.methodArgs[i].getSize();
