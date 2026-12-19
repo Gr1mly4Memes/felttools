@@ -35,6 +35,17 @@ Or as a git submodule / composite build if you want to hack on it locally.
 The mixin annotations and processors are picked up automatically through
 `META-INF/services/javax.annotation.processing.Processor` - no extra configuration needed.
 
+### Dumping transformed bytecode
+
+Call `gr1mly4memes.felttools.util.ClassDumps.write(outputDirectory, transformedBytes)`
+from a transformer that already has serialized class bytes. Only call it when
+diagnostic output is enabled. The resulting file is named like
+`example.MyClass.class` and replaces the previous snapshot for that class. Inspect it
+with `javap -c -p path/to/example.MyClass.class`.
+
+For classes transformed by Mixin, its built-in `-Dmixin.debug.export=true` option
+exports the completed bytecode under `.mixin.out`.
+
 ## Releasing
 
 Releases are fully automated via [semantic-release](https://semantic-release.gitbook.io/):
@@ -65,3 +76,4 @@ This project is built on the work of:
   and mixin tooling this started from
 - [IzzelAliz/tools](https://github.com/IzzelAliz/tools) - the upstream tools repository
 - [MohistMC/Tools](https://github.com/MohistMC/Tools) - related hybrid-server tooling
+- [AsmFabricLoader](https://github.com/florianreuth/AsmFabricLoader) inspired the opt-in bytecode dumps.
