@@ -1,6 +1,7 @@
 package gr1mly4memes.felttools.util;
 
 import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -25,7 +26,11 @@ public final class ClassDumps {
         Path temporary = Files.createTempFile(directory, ".felttools-", ".class");
         try {
             Files.write(temporary, bytes);
-            return Files.move(temporary, output, StandardCopyOption.REPLACE_EXISTING);
+            try {
+                return Files.move(temporary, output, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException e) {
+                return Files.move(temporary, output, StandardCopyOption.REPLACE_EXISTING);
+            }
         } finally {
             Files.deleteIfExists(temporary);
         }
