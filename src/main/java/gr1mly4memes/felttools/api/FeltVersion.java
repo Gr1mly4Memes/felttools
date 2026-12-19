@@ -10,6 +10,9 @@ public class FeltVersion {
     /** Minecraft 26.4 (Deep Freeze). */
     public static final FeltVersion V26_4 = new FeltVersion("26.4", 26400, "", "Deep Freeze");
 
+    /** Minecraft 26.4.1. */
+    public static final FeltVersion V26_4_1 = new FeltVersion("26.4.1", 26410, "");
+
     private final String name;
     private final int num;
     private final String pkg;
